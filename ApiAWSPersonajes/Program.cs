@@ -15,6 +15,11 @@ builder.Services.AddDbContext<TelevisionContext>
     (options => options.UseMySQL(connectionString));
 var app = builder.Build();
 
+builder.Services.AddCors(p => p.AddPolicy("corsenabled", options =>
+{
+    options.WithOrigins("*").AllowAnyMethod().AllowAnyHeader();
+}));
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -27,6 +32,7 @@ app.MapGet("/", context =>
     context.Response.Redirect("/scalar");
     return Task.CompletedTask;
 });
+app.UseCors("corsenabled");
 app.UseHttpsRedirection();
 
 
