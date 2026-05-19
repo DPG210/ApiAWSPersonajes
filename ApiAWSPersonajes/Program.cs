@@ -13,12 +13,15 @@ string connectionString = builder.Configuration.GetConnectionString("AwsMysql");
 builder.Services.AddTransient<RepositoryTelevision>();
 builder.Services.AddDbContext<TelevisionContext>
     (options => options.UseMySQL(connectionString));
-var app = builder.Build();
 
 builder.Services.AddCors(p => p.AddPolicy("corsenabled", options =>
 {
     options.WithOrigins("*").AllowAnyMethod().AllowAnyHeader();
 }));
+
+var app = builder.Build();
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
